@@ -23,6 +23,11 @@ class Game:
       self._robot.drive.alignToTargetPose(lambda: self._robot.localization.getRobotPose(), lambda: self._robot.targeting.getNearestTargetPose(targets), alignment)
     ).withName("Game:AlignRobotToNearestTargetPose")
 
+  def alignRobotToNearestObjectPose(self, alignment = Alignment.POSE) -> Command:
+    return (
+      self._robot.drive.alignToTargetPose(lambda: self._robot.localization.getRobotPose(), lambda: self._robot.targeting.getNearestObjectPose(), alignment)
+    ).withName("Game:AlignRobotToNearestObjectPose")
+
   def lockRobotToTargetHeading(self, target: Target) -> Command:
     return (
       self._robot.drive.lockToTargetHeading(lambda: self._robot.localization.getRobotPose(), lambda: self._robot.targeting.getTargetPose(target))

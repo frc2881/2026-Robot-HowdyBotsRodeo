@@ -1,11 +1,11 @@
 from typing import TYPE_CHECKING, Callable, Optional
 from wpimath import units
 from wpimath.filter import Debouncer
-from wpimath.geometry import Pose2d, Rotation2d, Rectangle2d
+from wpimath.geometry import Pose2d, Rotation2d, Rectangle2d, Translation2d
 if TYPE_CHECKING: from wpimath.kinematics import SwerveModulePosition
 from wpimath.estimator import SwerveDrive4PoseEstimator
 from lib import logger, telemetry, utils
-from lib.classes import Alliance, RobotState, PoseSensorResult, PoseSensorResultType, Value
+from lib.classes import Alliance, RobotState, PoseSensorResult, PoseSensorResultType
 if TYPE_CHECKING: from lib.sensors.pose import PoseSensor
 from core.classes import Zone
 import core.constants as constants
@@ -43,8 +43,8 @@ class Localization():
     utils.addRobotPeriodic(self._periodic)
 
   def _periodic(self) -> None:
-    self._updateRobotPose()
     self._updateZones()
+    self._updateRobotPose()
     self._updateRobotZone()
     self._updateTelemetry()
 

@@ -6,6 +6,7 @@ from lib.controllers.xbox import XboxController
 from lib.controllers.button import ButtonController
 from lib.sensors.gyro_navx2 import Gyro
 from lib.sensors.pose import PoseSensor
+from lib.sensors.object import ObjectSensor
 from lib.sensors.binary import BinarySensor
 from core.commands.auto import Auto
 from core.commands.game import Game
@@ -34,6 +35,7 @@ class RobotCore:
     self.gyro = Gyro(constants.Sensors.Gyro.NAVX_PORT)
     self.poseSensors = tuple(PoseSensor(c) for c in constants.Sensors.Pose.POSE_SENSOR_CONFIGS)
     self.launcherSensor = BinarySensor(constants.Sensors.Proximity.LAUNCHER_SENSOR_CONFIG)
+    self.objectSensor = ObjectSensor(constants.Sensors.Object.OBJECT_SENSOR_CONFIG)
 
   def _initSubsystems(self) -> None:
     self.drive = Drive(lambda: self.gyro.getHeading())
@@ -42,7 +44,7 @@ class RobotCore:
     
   def _initServices(self) -> None:
     self.localization = Localization(lambda: self.gyro.getHeading(), lambda: self.drive.getModulePositions(), self.poseSensors)
-    self.targeting = Targeting(lambda: self.localization.getRobotPose(), lambda: self.localization.getRobotZone(), lambda: self.drive.getChassisSpeeds())
+    self.targeting = Targeting(lambda: self.localization.getRobotPose(), lambda: self.localization.getRobotZone(), lambda: self.drive.getChassisSpeeds(), lambda: self.objectSensor.getTranslation())
     self.match = Match()
     self.lights = Lights(
       lambda: self.isHoming(), 

@@ -32,6 +32,7 @@ from lib.classes import (
   CatapultModuleConfig,
   XboxControllerConfig,
   PoseSensorConfig,
+  ObjectSensorConfig,
   BinarySensorConfig,
   CurrentSensorConfig,
   ButtonControllerConfig
@@ -271,6 +272,19 @@ class Sensors:
     LAUNCHER_SENSOR_CONFIG = BinarySensorConfig( 
       channel = 1,
       telemetryName = "Robot/Sensors/Proximity/Launcher"
+    )
+
+  class Object:
+    OBJECT_SENSOR_CONFIG = ObjectSensorConfig(
+      cameraName = "Fuel",
+      transform = Transform3d(
+        Translation3d(x = units.inchesToMeters(13.25), y = units.inchesToMeters(10.25), z = units.inchesToMeters(27.0)),
+        Rotation3d(roll = units.degreesToRadians(0), pitch = units.degreesToRadians(0), yaw = units.degreesToRadians(0))
+      ),
+      stream = "http://10.28.81.6:1182/?action=stream",
+      objectHeight = units.inchesToMeters(5.5),
+      validResultTimeout = 0.5,
+      telemetryName = "Robot/Sensors/Object"
     )
 
 class Cameras:

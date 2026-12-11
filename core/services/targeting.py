@@ -1,5 +1,5 @@
 from typing import TYPE_CHECKING, Callable, Optional
-from wpimath.geometry import Pose2d, Pose3d
+from wpimath.geometry import Pose2d, Pose3d, Translation2d, Transform2d, Rotation2d
 from wpimath.kinematics import ChassisSpeeds
 from lib import logger, telemetry, utils
 from lib.classes import Alliance
@@ -11,12 +11,14 @@ class Targeting():
       self,
       getRobotPose: Callable[[], Pose2d],
       getRobotZone: Callable[[], Optional[Zone]],
-      getChassisSpeeds: Callable[[], ChassisSpeeds]
+      getChassisSpeeds: Callable[[], ChassisSpeeds],
+      getObjectTranslation: Callable[[], Optional[Translation2d]]
     ) -> None:
     self._constants = constants.Services.Targeting
     self._getRobotPose = getRobotPose
     self._getRobotZone = getRobotZone
     self._getChassisSpeeds = getChassisSpeeds
+    self._getObjectTranslation = getObjectTranslation
 
     self._telemetryName = "Robot/Services/Targeting"
 
@@ -59,8 +61,12 @@ class Targeting():
   def getScoringTargetInfo(self, scoringTarget: Target) -> TargetInfo:
     return self._scoringTargetInfos[scoringTarget]
 
+  def getNearestObjectPose(self) -> Pose3d:
+    return Pose3d(self._getRobotPose().transformBy(Transform2d((self._getObjectTranslation() or Translation2d()), Rotation2d())))
+
   def _updateTelemetry(self) -> None:
     for scoringTarget in self._scoringTargets:
       telemetry.log(f'{self._telemetryName}/Targets/{scoringTarget.name}/Distance', self._scoringTargetInfos[scoringTarget].distance)
       telemetry.log(f'{self._telemetryName}/Targets/{scoringTarget.name}/Speed', self._scoringTargetInfos[scoringTarget].speed)
       telemetry.log(f'{self._telemetryName}/Targets/{scoringTarget.name}/Heading', self._scoringTargetInfos[scoringTarget].heading)
+    telemetry.log(f'{self._telemetryName}/NearestObjectPose', self.getNearestObjectPose())
