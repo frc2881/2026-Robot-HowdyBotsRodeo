@@ -276,19 +276,19 @@ class Sensors:
 
   class Object:
     OBJECT_SENSOR_CONFIG = ObjectSensorConfig(
-      cameraName = "Fuel",
+      cameraName = "Hay",
       transform = Transform3d(
-        Translation3d(x = units.inchesToMeters(13.25), y = units.inchesToMeters(10.25), z = units.inchesToMeters(27.0)),
-        Rotation3d(roll = units.degreesToRadians(0), pitch = units.degreesToRadians(0), yaw = units.degreesToRadians(0))
+        Translation3d(x = units.inchesToMeters(13.75), y = units.inchesToMeters(7.75), z = units.inchesToMeters(8.0)),
+        Rotation3d(roll = units.degreesToRadians(0), pitch = units.degreesToRadians(0), yaw = units.degreesToRadians(180.0))
       ),
-      stream = "http://10.28.81.6:1182/?action=stream",
-      objectHeight = units.inchesToMeters(5.5),
+      stream = "http://10.28.81.6:1186/?action=stream",
+      objectHeight = units.inchesToMeters(16.5),
       validResultTimeout = 0.5,
       telemetryName = "Robot/Sensors/Object"
     )
 
 class Cameras:
-  DRIVER_STREAM = "http://10.28.81.6:1182/?action=stream"
+  DRIVER_STREAM = "http://10.28.81.6:1186/?action=stream"
 
 class Controllers:
   DRIVER_CONTROLLER_CONFIG = XboxControllerConfig(port = 0, inputDeadband = 0.1, telemetryName = "Robot/Controllers/Driver")
