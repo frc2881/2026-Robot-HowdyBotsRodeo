@@ -282,6 +282,8 @@ class Sensors:
         Rotation3d(roll = units.degreesToRadians(0), pitch = units.degreesToRadians(0), yaw = units.degreesToRadians(180.0))
       ),
       stream = "http://10.28.81.6:1186/?action=stream",
+      horizontalFOV = 70,
+      imageWidth = 800,
       objectHeight = units.inchesToMeters(16.5),
       validResultTimeout = 0.5,
       telemetryName = "Robot/Sensors/Object"
