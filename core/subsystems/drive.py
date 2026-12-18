@@ -211,9 +211,9 @@ class Drive(Subsystem):
         not self._targetPoseAlignmentRotationController.atGoal()
       ):
         t = self._targetPose - robotPose
-        vx = self._targetPoseAlignmentTranslationXController.calculate(t.X())
-        vy = self._targetPoseAlignmentTranslationYController.calculate(t.Y())
-        vo = self._targetPoseAlignmentRotationController.calculate(robotPose.rotation().degrees())
+        vx = utils.clampValue(self._targetPoseAlignmentTranslationXController.calculate(t.X()), -self._constants.TARGET_POSE_ALIGNMENT_CONSTANTS.translationMaxVelocity, self._constants.TARGET_POSE_ALIGNMENT_CONSTANTS.translationMaxVelocity)
+        vy = utils.clampValue(self._targetPoseAlignmentTranslationYController.calculate(t.Y()), -self._constants.TARGET_POSE_ALIGNMENT_CONSTANTS.translationMaxVelocity, self._constants.TARGET_POSE_ALIGNMENT_CONSTANTS.translationMaxVelocity)
+        vo = utils.clampValue(self._targetPoseAlignmentRotationController.calculate(robotPose.rotation().degrees()), -self._constants.TARGET_POSE_ALIGNMENT_CONSTANTS.rotationMaxVelocity, self._constants.TARGET_POSE_ALIGNMENT_CONSTANTS.rotationMaxVelocity)
         self._setModuleStates(ChassisSpeeds(-vx, -vy, units.degreesToRadians(vo)))
       else:
         self._targetPoseAlignmentState = State.COMPLETED

@@ -62,7 +62,7 @@ class Targeting():
     return self._scoringTargetInfos[scoringTarget]
 
   def getNearestObjectPose(self) -> Pose3d:
-    return Pose3d(self._getRobotPose().transformBy(Transform2d((self._getObjectTranslation() or Translation2d()), Rotation2d())))
+    return Pose3d(self._getRobotPose().transformBy(Transform2d((self._getObjectTranslation() or Translation2d()), Rotation2d()).inverse()))
 
   def _updateTelemetry(self) -> None:
     for scoringTarget in self._scoringTargets:

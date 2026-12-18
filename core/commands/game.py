@@ -45,6 +45,12 @@ class Game:
       .andThen(self.rumbleControllers(ControllerRumbleMode.BOTH))
     ).withName("Game:Load")
 
+  def autoPickupAndScore(self) -> Command:
+    return (
+      self.load().deadlineFor(self.alignRobotToNearestObjectPose())
+      .andThen(self.scoreRight())
+    )
+
   def scoreRight(self) -> Command:
     return (
       cmd.select({

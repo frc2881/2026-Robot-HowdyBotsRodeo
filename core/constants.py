@@ -77,8 +77,8 @@ class Subsystems:
 
     TARGET_POSE_ALIGNMENT_CONSTANTS = PoseAlignmentConstants(
       translationControlPID = PID(4.0, 0, 0),
-      translationMaxVelocity = 1.5,
-      translationMaxAcceleration = 2.0,
+      translationMaxVelocity = 2.0,
+      translationMaxAcceleration = 2.4,
       translationPositionTolerance = 0.25,
       rotationControlPID = PID(4.0, 0, 0),
       rotationMaxVelocity = 540.0,
@@ -113,7 +113,7 @@ class Subsystems:
       motorType = SparkLowLevel.MotorType.kBrushless,
       currentLimit = 60,
       isInverted = True,
-      softLimitForward = 22.0,
+      softLimitForward = 23.0,
       softLimitReverse = 0,
       controlPID = PID(0.2, 0, 0),
       outputRange = Range(-1.0, 1.0),
@@ -165,7 +165,7 @@ class Subsystems:
       telemetryName = "Robot/Subsystems/Intake/Rollers/Top"
     )
 
-    ARM_INTAKE_POSITION: float = 20.5
+    ARM_INTAKE_POSITION: float = 22.0
     ROLLERS_BOTTOM_INTAKE_SPEED: units.percent = 0.5
     ROLLERS_TOP_INTAKE_SPEED: units.percent = 0.2
     ROLLERS_HOLD_SPEED: units.percent = 0.15
@@ -279,7 +279,7 @@ class Sensors:
       cameraName = "Hay",
       transform = Transform3d(
         Translation3d(x = units.inchesToMeters(13.75), y = units.inchesToMeters(7.75), z = units.inchesToMeters(8.0)),
-        Rotation3d(roll = units.degreesToRadians(0), pitch = units.degreesToRadians(0), yaw = units.degreesToRadians(180.0))
+        Rotation3d(roll = units.degreesToRadians(0), pitch = units.degreesToRadians(0), yaw = units.degreesToRadians(0))
       ),
       stream = "http://10.28.81.6:1186/?action=stream",
       horizontalFOV = 70,
@@ -290,7 +290,7 @@ class Sensors:
     )
 
 class Cameras:
-  DRIVER_STREAM = "http://10.28.81.6:1186/?action=stream"
+  DRIVER_STREAM = "http://10.28.81.6:1182/?action=stream"
 
 class Controllers:
   DRIVER_CONTROLLER_CONFIG = XboxControllerConfig(port = 0, inputDeadband = 0.1, telemetryName = "Robot/Controllers/Driver")
