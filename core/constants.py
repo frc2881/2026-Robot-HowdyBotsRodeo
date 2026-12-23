@@ -279,7 +279,7 @@ class Sensors:
       cameraName = "Hay",
       transform = Transform3d(
         Translation3d(x = units.inchesToMeters(13.75), y = units.inchesToMeters(7.75), z = units.inchesToMeters(8.0)),
-        Rotation3d(roll = units.degreesToRadians(0), pitch = units.degreesToRadians(0), yaw = units.degreesToRadians(0))
+        Rotation3d(roll = units.degreesToRadians(0), pitch = units.degreesToRadians(0), yaw = units.degreesToRadians(180.0))
       ),
       stream = "http://10.28.81.6:1186/?action=stream",
       horizontalFOV = 70,
